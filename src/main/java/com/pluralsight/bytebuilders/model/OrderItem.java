@@ -9,11 +9,11 @@ public abstract class OrderItem {
         this.name = name;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
     public abstract BigDecimal getPrice();
 
     public abstract String getDescription();
+
 }
