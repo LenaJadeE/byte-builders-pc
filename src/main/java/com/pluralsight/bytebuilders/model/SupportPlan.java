@@ -1,4 +1,24 @@
 package com.pluralsight.bytebuilders.model;
 
-public class SupportPlan {
+import java.math.BigDecimal;
+
+public class SupportPlan extends OrderItem {
+    private String size;
+    private String kind;
+
+    public SupportPlan(String size, String kind) {
+        super("Support plan");
+        this.size = size;
+        this.kind = kind;
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return Menu.getSupportPrice(size);
+    }
+
+    @Override
+    public String getDescription() {
+        return size + ", " + kind;
+    }
 }
