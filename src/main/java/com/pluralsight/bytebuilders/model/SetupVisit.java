@@ -1,4 +1,22 @@
 package com.pluralsight.bytebuilders.model;
 
-public class SetupVisit {
+import java.math.BigDecimal;
+
+public class SetupVisit extends OrderItem {
+    private String kind;
+
+    public SetupVisit(String kind) {
+        super("On-site setup visit");
+        this.kind = kind;
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return Menu.getSetupVisitPrice();
+    }
+
+    @Override
+    public String getDescription() {
+        return kind;
+    }
 }
