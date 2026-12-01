@@ -1,2 +1,2 @@
 Diagram
-![ProjectDiagram.png](ProjectDiagram.png)
+![projectDiagram.png](projectDiagram.png)
