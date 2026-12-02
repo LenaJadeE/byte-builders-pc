@@ -112,27 +112,56 @@ public class UserInterface {
     }
 
     private void addPC(Order order) {
+        GamingBeast gamingBeast = new GamingBeast();
+        OfficeStarter officeStarter = new OfficeStarter();
+
+        List<String> pcChoices = new ArrayList<>();
+        pcChoices.add("Build your own");
+        pcChoices.add(gamingBeast.getName() + " - " + Menu.formatMoney(gamingBeast.getPrice()));
+        pcChoices.add(officeStarter.getName() + " - " + Menu.formatMoney(officeStarter.getPrice()));
+
+        int pcIndex = console.chooseIndex("=== Add PC ===", pcChoices);
+        PC pc;
+
+        if (pcIndex == 1) {
+            pc = gamingBeast;
+            customizeSignaturePC(pc);
+        } else if (pcIndex == 2) {
+            pc = officeStarter;
+            customizeSignaturePC(pc);
+        } else {
+            pc = buildPC();
+        }
+
+        order.addItem(pc);
+        System.out.println("Added: " + pc.getName() + " - " + Menu.formatMoney(pc.getPrice()));
     }
 
     private PC buildPC() {
         return null;
     }
 
-    private void addParts(PC pc) {}
+    private void addParts(PC pc) {
+    }
 
-    private void addAccessories(PC pc) {}
+    private void addAccessories(PC pc) {
+    }
 
     private boolean askForExtra(PC pc, String item) {
         return false;
     }
 
-    private void customizeSignaturePC(PC pc) {}
+    private void customizeSignaturePC(PC pc) {
+    }
 
-    private void addOnePart(PC pc) {}
+    private void addOnePart(PC pc) {
+    }
 
-    private void addOneAccessory(PC pc) {}
+    private void addOneAccessory(PC pc) {
+    }
 
-    private void removePartOrAccessory(PC pc) {}
+    private void removePartOrAccessory(PC pc) {
+    }
 
     private boolean runCheckout(Order order) {
         return false;
