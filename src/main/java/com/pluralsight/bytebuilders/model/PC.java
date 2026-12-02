@@ -47,6 +47,15 @@ public class PC extends OrderItem {
             extraAccessories.add(accessory);
         }
     }
+    public void removePart(String part) {
+        parts.remove(part);
+        extraParts.remove(part);
+    }
+
+    public void removeAccessory(String accessory) {
+        accessories.remove(accessory);
+        extraAccessories.remove(accessory);
+    }
 
     public void addStandardPart(String part) {
         standardParts.add(part);
