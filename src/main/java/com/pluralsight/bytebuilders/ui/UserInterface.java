@@ -187,7 +187,8 @@ public class UserInterface {
     }
 
     private boolean askForExtra(PC pc, String item) {
-        return false;
+        String price = Menu.formatMoney(pc.getPartPrice());
+        return console.promptForYesNo("Extra? Add a second " + item + " for " + price + " more");
     }
 
     private void customizeSignaturePC(PC pc) {
