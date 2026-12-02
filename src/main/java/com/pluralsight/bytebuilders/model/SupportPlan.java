@@ -3,8 +3,8 @@ package com.pluralsight.bytebuilders.model;
 import java.math.BigDecimal;
 
 public class SupportPlan extends OrderItem {
-    private String size;
-    private String kind;
+    private final String size;
+    private final String kind;
 
     public SupportPlan(String size, String kind) {
         super("Support plan");
