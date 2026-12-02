@@ -66,7 +66,9 @@ public class PC extends OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        int pricedParts = upgrades.size() + extraUpgrades.size() + accessories.size() + extraAccessories.size();
+        BigDecimal partsTotal = getPartPrice().multiply(new BigDecimal(pricedParts));
+        return Menu.getBasePrice(size).add(partsTotal);
     }
 
     @Override
