@@ -1,5 +1,6 @@
 package com.pluralsight.bytebuilders.ui;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -66,6 +67,18 @@ public class Console {
             return null;
         }
         return choices.get(number - 1);
+    }
+
+    public List<String> chooseMany(String title, List<String> choices) {
+        List<String> chosen = new ArrayList<>();
+        String choice = chooseOneOrDone(title, choices);
+
+        while (choice != null) {
+            chosen.add(choice);
+            choice = chooseOneOrDone(title, choices);
+        }
+
+        return chosen;
     }
 
     private void printChoices(List<String> choices) {
