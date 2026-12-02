@@ -234,6 +234,14 @@ public class UserInterface {
     }
 
     private void addOneAccessory(PC pc) {
+        String accessory = console.chooseOne("Add which accessory?", Menu.ACCESSORIES);
+
+        if (pc.getAccessories().contains(accessory)) {
+            System.out.println(accessory + " is already on this PC.");
+            return;
+        }
+
+        pc.addAccessory(accessory, askForExtra(pc, accessory));
     }
 
     private void removePartOrAccessory(PC pc) {
