@@ -223,6 +223,14 @@ public class UserInterface {
     }
 
     private void addOnePart(PC pc) {
+        String part = console.chooseOne("Add which part?", Menu.PARTS);
+
+        if (pc.getParts().contains(part)) {
+            System.out.println(part + " is already on this PC.");
+            return;
+        }
+
+        pc.addPart(part, askForExtra(pc, part));
     }
 
     private void addOneAccessory(PC pc) {
