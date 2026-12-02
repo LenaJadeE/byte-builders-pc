@@ -73,6 +73,21 @@ public class PC extends OrderItem {
 
     @Override
     public String getDescription() {
-        return "";
+        String description = "Pre-installed OS: " + (preinstalledOS ? "yes" : "no");
+        description += describeList("Upgrades", upgrades);
+        description += describeList("Extra upgrades", extraUpgrades);
+        description += describeList("Accessories", accessories);
+        description += describeList("Extra accessories", extraAccessories);
+        description += describeList("Standard parts", standardParts);
+        description += describeList("Software extras", softwareExtras);
+        description += describeList("Care items", careItems);
+        return description;
+    }
+
+    private String describeList(String label, List<String> items) {
+        if (items.isEmpty()) {
+            return "";
+        }
+        return "\n" + label + ": " + String.join(", ", items);
     }
 }
