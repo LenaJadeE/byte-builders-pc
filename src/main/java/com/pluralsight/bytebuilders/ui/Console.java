@@ -27,4 +27,20 @@ public class Console {
             System.out.println("Please enter a number from " + min + " to " + max + ".");
         }
     }
+
+    public boolean promptForYesNo(String message) {
+        while (true) {
+            System.out.print(message + " (y/n): ");
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("y")) {
+                return true;
+            }
+            if (input.equalsIgnoreCase("n")) {
+                return false;
+            }
+
+            System.out.println("Please enter y or n.");
+        }
+    }
 }
