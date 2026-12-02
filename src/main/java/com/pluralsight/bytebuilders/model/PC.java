@@ -8,8 +8,8 @@ public class PC extends OrderItem {
     private String size;
     private String type;
     private boolean preinstalledOS;
-    private List<String> upgrades;
-    private List<String> extraUpgrades;
+    private List<String> parts;
+    private List<String> extraParts;
     private List<String> accessories;
     private List<String> extraAccessories;
     private List<String> standardParts;
@@ -21,8 +21,8 @@ public class PC extends OrderItem {
         this.size = size;
         this.type = type;
         this.preinstalledOS = false;
-        this.upgrades = new ArrayList<>();
-        this.extraUpgrades = new ArrayList<>();
+        this.parts = new ArrayList<>();
+        this.extraParts = new ArrayList<>();
         this.accessories = new ArrayList<>();
         this.extraAccessories = new ArrayList<>();
         this.standardParts = new ArrayList<>();
@@ -34,10 +34,10 @@ public class PC extends OrderItem {
         this.preinstalledOS = preinstalledOS;
     }
 
-    public void addUpgrade(String upgrade, boolean extra) {
-        upgrades.add(upgrade);
+    public void addPart(String part, boolean extra) {
+        parts.add(part);
         if (extra) {
-            extraUpgrades.add(upgrade);
+            extraParts.add(part);
         }
     }
 
@@ -66,7 +66,7 @@ public class PC extends OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        int pricedParts = upgrades.size() + extraUpgrades.size() + accessories.size() + extraAccessories.size();
+        int pricedParts = parts.size() + extraParts.size() + accessories.size() + extraAccessories.size();
         BigDecimal partsTotal = getPartPrice().multiply(new BigDecimal(pricedParts));
         return Menu.getBasePrice(size).add(partsTotal);
     }
@@ -74,8 +74,8 @@ public class PC extends OrderItem {
     @Override
     public String getDescription() {
         String description = "Pre-installed OS: " + (preinstalledOS ? "yes" : "no");
-        description += describeList("Upgrades", upgrades);
-        description += describeList("Extra upgrades", extraUpgrades);
+        description += describeList("Upgrades", parts);
+        description += describeList("Extra upgrades", extraParts);
         description += describeList("Accessories", accessories);
         description += describeList("Extra accessories", extraAccessories);
         description += describeList("Standard parts", standardParts);
