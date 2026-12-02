@@ -54,6 +54,20 @@ public class Console {
         return choices.get(number - 1);
     }
 
+    public String chooseOneOrDone(String title, List<String> choices) {
+        System.out.println();
+        System.out.println(title);
+        printChoices(choices);
+        System.out.println("  0) Done");
+
+        int number = promptForInt("Choose 0-" + choices.size() + ": ", 0, choices.size());
+
+        if (number == 0) {
+            return null;
+        }
+        return choices.get(number - 1);
+    }
+
     private void printChoices(List<String> choices) {
         for (int i = 0; i < choices.size(); i++) {
             System.out.println("  " + (i + 1) + ") " + choices.get(i));
