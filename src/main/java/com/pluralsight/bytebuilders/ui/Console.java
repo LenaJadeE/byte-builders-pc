@@ -46,13 +46,17 @@ public class Console {
         }
     }
 
-    public String chooseOne(String title, List<String> choices) {
+    public int chooseIndex(String title, List<String> choices) {
         System.out.println();
         System.out.println(title);
         printChoices(choices);
 
-        int number = promptForInt("Choose 1-" + choices.size() + ": ", 1, choices.size());
-        return choices.get(number - 1);
+        int number = promptForInt("Your choice (1-" + choices.size() + "): ", 1, choices.size());
+        return number - 1;
+    }
+
+    public String chooseOne(String title, List<String> choices) {
+        return choices.get(chooseIndex(title, choices));
     }
 
     public String chooseOneOrDone(String title, List<String> choices) {
