@@ -28,4 +28,19 @@ public class Order {
 
         return total;
     }
+
+    public boolean canCheckout() {
+        boolean hasPC = false;
+        boolean hasSupportPlanOrSetupVisit = false;
+
+        for (OrderItem item : items) {
+            if (item instanceof PC) {
+                hasPC = true;
+            } else if (item instanceof SupportPlan || item instanceof SetupVisit) {
+                hasSupportPlanOrSetupVisit = true;
+            }
+        }
+
+        return hasPC || hasSupportPlanOrSetupVisit;
+    }
 }
