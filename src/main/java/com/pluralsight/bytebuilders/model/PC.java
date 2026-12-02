@@ -5,16 +5,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PC extends OrderItem {
-    private String size;
-    private String type;
+    private final String size;
+    private final String type;
     private boolean preinstalledOS;
-    private List<String> parts;
-    private List<String> extraParts;
-    private List<String> accessories;
-    private List<String> extraAccessories;
-    private List<String> standardParts;
-    private List<String> softwareExtras;
-    private List<String> careItems;
+    private final List<String> parts;
+    private final List<String> extraParts;
+    private final List<String> accessories;
+    private final List<String> extraAccessories;
+    private final List<String> standardParts;
+    private final List<String> softwareExtras;
+    private final List<String> careItems;
 
     public PC(String size, String type) {
         super(size + " " + type);
@@ -55,6 +55,7 @@ public class PC extends OrderItem {
             extraAccessories.add(accessory);
         }
     }
+
     public void removePart(String part) {
         parts.remove(part);
         extraParts.remove(part);
@@ -90,7 +91,8 @@ public class PC extends OrderItem {
 
     @Override
     public String getDescription() {
-        String description = "Pre-installed OS: " + (preinstalledOS ? "yes" : "no");
+        String description = size + " " + type;
+        description += "\nPre-installed OS: " + (preinstalledOS ? "yes" : "no");
         description += describeList("Upgrades", parts);
         description += describeList("Extra upgrades", extraParts);
         description += describeList("Accessories", accessories);
