@@ -1,17 +1,14 @@
 package com.pluralsight.bytebuilders.ui;
 
 import com.pluralsight.bytebuilders.data.ReceiptWriter;
-import com.pluralsight.bytebuilders.model.Menu;
-import com.pluralsight.bytebuilders.model.Order;
-import com.pluralsight.bytebuilders.model.OrderItem;
-import com.pluralsight.bytebuilders.model.SupportPlan;
+import com.pluralsight.bytebuilders.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserInterface {
-    private Console console;
-    private ReceiptWriter receiptWriter;
+    private final Console console;
+    private final ReceiptWriter receiptWriter;
 
     public UserInterface() {
         this.console = new Console();
@@ -89,30 +86,56 @@ public class UserInterface {
         System.out.println();
     }
 
-    private void addSetupVisit(Order order) {
+    private void addSupportPlan(Order order) {
         List<String> sizeChoices = new ArrayList<>();
 
         for (String size : Menu.SUPPORT_SIZES) {
             sizeChoices.add(size + " - " + Menu.formatMoney(Menu.getSupportPrice(size)));
         }
 
-        String sizeChoice = console.chooseOne("Pick a support plan size:", sizeChoices);
-        String size = Menu.SUPPORT_SIZES.get(sizeChoices.indexOf(sizeChoice));
-        String kind = console.chooseOne("Pick the kind of support:", Menu.SUPPORT_KINDS);
+        int sizeIndex = console.chooseIndex("Select your support plan size:", sizeChoices);
+        String size = Menu.SUPPORT_SIZES.get(sizeIndex);
+        String kind = console.chooseOne("Select the kind of support:", Menu.SUPPORT_KINDS);
 
         SupportPlan supportPlan = new SupportPlan(size, kind);
         order.addItem(supportPlan);
         System.out.println("Added: " + supportPlan.getName() + " (" + supportPlan.getDescription() + ")");
     }
 
-    private void addSupportPlan(Order order) {
-        
+    private void addSetupVisit(Order order) {
+        String title = "Select the kind of setup visit (" + Menu.formatMoney(Menu.getSetupVisitPrice()) + "):";
+        String kind = console.chooseOne(title, Menu.SETUP_VISIT_KINDS);
+
+        SetupVisit setupVisit = new SetupVisit(kind);
+        order.addItem(setupVisit);
+        System.out.println("Added: " + setupVisit.getName() + " (" + kind + ")");
     }
 
     private void addPC(Order order) {
     }
 
-    private void runCheckout(Order order) {
+    private PC buildPC() {
+        return null;
+    }
+
+    private void addParts(PC pc) {}
+
+    private void addAccessories(PC pc) {}
+
+    private boolean askForExtra(PC pc, String item) {
+        return false;
+    }
+
+    private void customizeSignaturePC(PC pc) {}
+
+    private void addOnePart(PC pc) {}
+
+    private void addOneAccessory(PC pc) {}
+
+    private void removePartOrAccessory(PC pc) {}
+
+    private boolean runCheckout(Order order) {
+        return false;
     }
 
 }
