@@ -4,8 +4,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Order {
-    private List<OrderItem> items;
+    private final List<OrderItem> items;
 
     public Order() {
         this.items = new ArrayList<>();
@@ -45,20 +46,21 @@ public class Order {
     }
 
     public String getDetails() {
-        String details = "";
+        List<String> lines = new ArrayList<>();
         int number = 1;
 
         for (OrderItem item : items) {
-            details += number + ". " + item.getName() + " - " + Menu.formatMoney(item.getPrice()) + "\n";
+            lines.add(number + ". " + item.getName() + " - " + Menu.formatMoney(item.getPrice()));
 
             for (String line : item.getDescription().split("\n")) {
-                details += "     " + line + "\n";
+                lines.add("     " + line);
             }
 
             number++;
         }
 
-        details += "\nTotal: " + Menu.formatMoney(getTotal()) + "\n";
-        return details;
+        lines.add("");
+        lines.add("Total: " + Menu.formatMoney(getTotal()));
+        return String.join("\n", lines) + "\n";
     }
 }
