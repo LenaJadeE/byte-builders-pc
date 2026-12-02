@@ -61,7 +61,9 @@ public class UserInterface {
                     addSetupVisit(order);
                     break;
                 case 4:
-                    runCheckout(order);
+                    if (runCheckout(order)) {
+                        ordering = false;
+                    }
                     break;
                 case 0:
                     System.out.println("Order cancelled.");
@@ -245,10 +247,26 @@ public class UserInterface {
     }
 
     private void removePartOrAccessory(PC pc) {
+        List<String> removable = new ArrayList<>(pc.getParts());
+        removable.addAll(pc.getAccessories());
+
+        if (removable.isEmpty()) {
+            System.out.println("There is nothing to remove.");
+            return;
+        }
+
+        String item = console.chooseOne("Remove which one?", removable);
+
+        if (pc.getParts().contains(item)) {
+            pc.removePart(item);
+        } else {
+            pc.removeAccessory(item);
+        }
+
+        System.out.println(item + " was removed.");
     }
 
     private boolean runCheckout(Order order) {
         return false;
     }
-
 }
