@@ -30,6 +30,14 @@ public class PC extends OrderItem {
         this.careItems = new ArrayList<>();
     }
 
+    public List<String> getParts() {
+        return parts;
+    }
+
+    public List<String> getAccessories() {
+        return accessories;
+    }
+
     public void setPreinstalledOS(boolean preinstalledOS) {
         this.preinstalledOS = preinstalledOS;
     }
