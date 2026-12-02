@@ -191,7 +191,35 @@ public class UserInterface {
         return console.promptForYesNo("Extra? Add a second " + item + " for " + price + " more");
     }
 
-    private void customizeSignaturePC(PC pc) {
+    private void customizeSignaturePC(PC pc) { boolean customizing = true;
+
+        while (customizing) {
+            System.out.println();
+            System.out.println(pc.getName() + " - " + Menu.formatMoney(pc.getPrice()));
+            System.out.println(pc.getDescription());
+            System.out.println();
+            System.out.println("1) Add a part");
+            System.out.println("2) Add an accessory");
+            System.out.println("3) Remove a part or accessory");
+            System.out.println("0) Done");
+
+            int choice = console.promptForInt("Your choice (0-3): ", 0, 3);
+
+            switch (choice) {
+                case 1:
+                    addOnePart(pc);
+                    break;
+                case 2:
+                    addOneAccessory(pc);
+                    break;
+                case 3:
+                    removePartOrAccessory(pc);
+                    break;
+                case 0:
+                    customizing = false;
+                    break;
+            }
+        }
     }
 
     private void addOnePart(PC pc) {
