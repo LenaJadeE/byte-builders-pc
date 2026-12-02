@@ -138,7 +138,32 @@ public class UserInterface {
     }
 
     private PC buildPC() {
-        return null;
+        String type = console.chooseOne("Select your PC type:", Menu.TYPES);
+
+        List<String> sizeChoices = new ArrayList<>();
+
+        for (String size : Menu.SIZES) {
+            sizeChoices.add(size + " - " + Menu.formatMoney(Menu.getBasePrice(size)));
+        }
+
+        int sizeIndex = console.chooseIndex("Select your PC size:", sizeChoices);
+        PC pc = new PC(Menu.SIZES.get(sizeIndex), type);
+
+        addParts(pc);
+        addAccessories(pc);
+
+        for (String standardPart : console.chooseMany("Add a standard part (free)", Menu.STANDARD_PARTS)) {
+            pc.addStandardPart(standardPart);
+        }
+        for (String softwareExtra : console.chooseMany("Add a software extra (free)", Menu.SOFTWARE_EXTRAS)) {
+            pc.addSoftwareExtra(softwareExtra);
+        }
+        for (String careItem : console.chooseMany("Add a care item (free)", Menu.CARE_ITEMS)) {
+            pc.addCareItem(careItem);
+        }
+
+        pc.setPreinstalledOS(console.promptForYesNo("Would you like a pre-installed OS (free)?"));
+        return pc;
     }
 
     private void addParts(PC pc) {
