@@ -4,6 +4,10 @@ import com.pluralsight.bytebuilders.data.ReceiptWriter;
 import com.pluralsight.bytebuilders.model.Menu;
 import com.pluralsight.bytebuilders.model.Order;
 import com.pluralsight.bytebuilders.model.OrderItem;
+import com.pluralsight.bytebuilders.model.SupportPlan;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserInterface {
     private Console console;
@@ -86,6 +90,19 @@ public class UserInterface {
     }
 
     private void addSetupVisit(Order order) {
+        List<String> sizeChoices = new ArrayList<>();
+
+        for (String size : Menu.SUPPORT_SIZES) {
+            sizeChoices.add(size + " - " + Menu.formatMoney(Menu.getSupportPrice(size)));
+        }
+
+        String sizeChoice = console.chooseOne("Pick a support plan size:", sizeChoices);
+        String size = Menu.SUPPORT_SIZES.get(sizeChoices.indexOf(sizeChoice));
+        String kind = console.chooseOne("Pick the kind of support:", Menu.SUPPORT_KINDS);
+
+        SupportPlan supportPlan = new SupportPlan(size, kind);
+        order.addItem(supportPlan);
+        System.out.println("Added: " + supportPlan.getName() + " (" + supportPlan.getDescription() + ")");
     }
 
     private void addSupportPlan(Order order) {
