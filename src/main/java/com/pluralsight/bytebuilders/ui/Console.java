@@ -1,5 +1,6 @@
 package com.pluralsight.bytebuilders.ui;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Console {
@@ -41,6 +42,21 @@ public class Console {
             }
 
             System.out.println("Please enter y or n.");
+        }
+    }
+
+    public String chooseOne(String title, List<String> choices) {
+        System.out.println();
+        System.out.println(title);
+        printChoices(choices);
+
+        int number = promptForInt("Choose 1-" + choices.size() + ": ", 1, choices.size());
+        return choices.get(number - 1);
+    }
+
+    private void printChoices(List<String> choices) {
+        for (int i = 0; i < choices.size(); i++) {
+            System.out.println("  " + (i + 1) + ") " + choices.get(i));
         }
     }
 }
