@@ -8,10 +8,14 @@ public final class Menu {
 
     public static final String SHOP_NAME = "ByteBuilders PC";
 
+    public static final List<String> SIZES = List.of("Basic", "Standard", "Pro");
+
     public static final List<String> SUPPORT_SIZES = List.of("Small", "Medium", "Large");
     public static final List<String> SUPPORT_KINDS = List.of("phone support", "chat support", "email support");
     public static final List<String> SETUP_VISIT_KINDS = List.of("home visit", "office visit");
 
+    private static final List<BigDecimal> BASE_PRICES = List.of(new BigDecimal("500.00"), new BigDecimal("800.00"), new BigDecimal("1200.00"));
+    private static final List<BigDecimal> PART_PRICES = List.of(new BigDecimal("10.00"), new BigDecimal("20.00"), new BigDecimal("40.00"));
     private static final List<BigDecimal> SUPPORT_PRICES = List.of(new BigDecimal("5.00"), new BigDecimal("10.00"), new BigDecimal("20.00"));
     private static final BigDecimal SETUP_VISIT_PRICE = new BigDecimal("50.00");
 
@@ -21,6 +25,18 @@ public final class Menu {
 
     public static BigDecimal getSetupVisitPrice() {
         return SETUP_VISIT_PRICE;
+    }
+
+    public static BigDecimal getBasePrice(String size) {
+        return BASE_PRICES.get(SIZES.indexOf(size));
+    }
+
+    public static BigDecimal getPartPrice(String size) {
+        return PART_PRICES.get(SIZES.indexOf(size));
+    }
+
+    public static String formatMoney(BigDecimal amount) {
+        return String.format("$%.2f", amount);
     }
 
 }
