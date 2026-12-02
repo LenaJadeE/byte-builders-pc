@@ -3,6 +3,7 @@ package com.pluralsight.bytebuilders.ui;
 import com.pluralsight.bytebuilders.data.ReceiptWriter;
 import com.pluralsight.bytebuilders.model.Menu;
 import com.pluralsight.bytebuilders.model.Order;
+import com.pluralsight.bytebuilders.model.OrderItem;
 
 public class UserInterface {
     private Console console;
@@ -70,6 +71,18 @@ public class UserInterface {
     }
 
     private void displayOrderSoFar(Order order) {
+        System.out.println();
+        System.out.println("--- Your order ---");
+
+        if (order.getItems().isEmpty()) {
+            System.out.println("(nothing yet)");
+        }
+
+        for (OrderItem item : order.getItems()) {
+            System.out.println(item.getName() + " - " + Menu.formatMoney(item.getPrice()));
+        }
+
+        System.out.println();
     }
 
     private void addSetupVisit(Order order) {
