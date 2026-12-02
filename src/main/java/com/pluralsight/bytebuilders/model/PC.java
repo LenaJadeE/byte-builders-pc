@@ -30,6 +30,40 @@ public class PC extends OrderItem {
         this.careItems = new ArrayList<>();
     }
 
+    public void setPreinstalledOS(boolean preinstalledOS) {
+        this.preinstalledOS = preinstalledOS;
+    }
+
+    public void addUpgrade(String upgrade, boolean extra) {
+        upgrades.add(upgrade);
+        if (extra) {
+            extraUpgrades.add(upgrade);
+        }
+    }
+
+    public void addAccessory(String accessory, boolean extra) {
+        accessories.add(accessory);
+        if (extra) {
+            extraAccessories.add(accessory);
+        }
+    }
+
+    public void addStandardPart(String part) {
+        standardParts.add(part);
+    }
+
+    public void addSoftwareExtra(String software) {
+        softwareExtras.add(software);
+    }
+
+    public void addCareItem(String careItem) {
+        careItems.add(careItem);
+    }
+
+    public BigDecimal getPartPrice() {
+        return Menu.getPartPrice(size);
+    }
+
     @Override
     public BigDecimal getPrice() {
         return null;
