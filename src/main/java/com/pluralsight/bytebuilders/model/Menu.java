@@ -10,6 +10,10 @@ public final class Menu {
 
     public static final List<String> SIZES = List.of("Basic", "Standard", "Pro");
 
+    public static final List<String> TYPES = List.of("desktop tower", "mini PC", "gaming rig", "workstation");
+    public static final List<String> UPGRADES = List.of("RAM", "SSD", "graphics card", "CPU", "liquid cooling", "Wi-Fi card");
+    public static final List<String> ACCESSORIES = List.of("keyboard", "mouse", "monitor", "webcam", "switch board");
+
     public static final List<String> SUPPORT_SIZES = List.of("Small", "Medium", "Large");
     public static final List<String> SUPPORT_KINDS = List.of("phone support", "chat support", "email support");
     public static final List<String> SETUP_VISIT_KINDS = List.of("home visit", "office visit");
