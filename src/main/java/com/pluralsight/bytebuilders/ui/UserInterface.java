@@ -177,6 +177,13 @@ public class UserInterface {
     }
 
     private void addAccessories(PC pc) {
+        String title = "Add an accessory (" + Menu.formatMoney(pc.getPartPrice()) + " each)";
+        String accessory = console.chooseOneOrDone(title, Menu.ACCESSORIES);
+
+        while (accessory != null) {
+            pc.addAccessory(accessory, askForExtra(pc, accessory));
+            accessory = console.chooseOneOrDone(title, Menu.ACCESSORIES);
+        }
     }
 
     private boolean askForExtra(PC pc, String item) {
