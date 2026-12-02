@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Console {
-    private Scanner scanner;
+    private final Scanner scanner;
 
     public Console() {
         this.scanner = new Scanner(System.in);
