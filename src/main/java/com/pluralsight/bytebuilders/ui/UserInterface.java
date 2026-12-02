@@ -167,6 +167,13 @@ public class UserInterface {
     }
 
     private void addParts(PC pc) {
+        String title = "Add a part (" + Menu.formatMoney(pc.getPartPrice()) + " each)";
+        String part = console.chooseOneOrDone(title, Menu.PARTS);
+
+        while (part != null) {
+            pc.addPart(part, askForExtra(pc, part));
+            part = console.chooseOneOrDone(title, Menu.PARTS);
+        }
     }
 
     private void addAccessories(PC pc) {
