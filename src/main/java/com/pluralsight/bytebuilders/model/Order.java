@@ -43,4 +43,22 @@ public class Order {
 
         return hasPC || hasSupportPlanOrSetupVisit;
     }
+
+    public String getDetails() {
+        String details = "";
+        int number = 1;
+
+        for (OrderItem item : items) {
+            details += number + ". " + item.getName() + " - " + Menu.formatMoney(item.getPrice()) + "\n";
+
+            for (String line : item.getDescription().split("\n")) {
+                details += "     " + line + "\n";
+            }
+
+            number++;
+        }
+
+        details += "\nTotal: " + Menu.formatMoney(getTotal()) + "\n";
+        return details;
+    }
 }
