@@ -64,4 +64,18 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void getPrice_should_notChange_forFreeParts() {
+        PC pc = new PC("Basic", "mini PC");
+        pc.addStandardPart("case fans");
+        pc.addSoftwareExtra("web browser");
+        pc.addCareItem("cleaning kit");
+        pc.setPreinstalledOS(true);
+        BigDecimal expected = new BigDecimal("500.00");
+
+        BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
