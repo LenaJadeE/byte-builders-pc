@@ -118,3 +118,30 @@ These are checked by the JUnit tests in `PriceCheckTest` and `OrderTest`.
 
 ## Diagram
 ![projectDiagram.png](projectDiagram.png)
+
+## Interesting Code
+
+`PC.getPrice()` works out the price from the size. Every part, accessory and extra costs the same amount for that size, so it counts them and multiplies once:
+
+```java
+@Override
+public BigDecimal getPrice() {
+    int pricedParts = parts.size() + extraParts.size() + accessories.size() + extraAccessories.size();
+    BigDecimal partsTotal = getPartPrice().multiply(new BigDecimal(pricedParts));
+    return Menu.getBasePrice(size).add(partsTotal);
+}
+```
+
+`Order.getTotal()` never needs to know what kind of item it's adding. Each item runs its own `getPrice()`:
+
+```java
+public BigDecimal getTotal() {
+    BigDecimal total = BigDecimal.ZERO;
+
+    for (OrderItem item : items) {
+        total = total.add(item.getPrice());
+    }
+
+    return total;
+}
+```
