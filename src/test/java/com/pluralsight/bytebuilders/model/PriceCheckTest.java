@@ -54,4 +54,14 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void getPrice_should_return50_forSetupVisit() {
+        SetupVisit setupVisit = new SetupVisit("home visit");
+        BigDecimal expected = new BigDecimal("50.00");
+
+        BigDecimal actual = setupVisit.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
