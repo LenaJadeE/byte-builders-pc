@@ -1,3 +1,44 @@
+# ByteBuilders PC
+
+A Java console point-of-sale app for a custom PC shop. A customer builds an order one item at a time, sees every item and the total at checkout, and gets a receipt file for each order.
+
+## Main Features
+
+- **Home screen:** 1) New Order, 0) Exit
+- **Order screen:** 1) Add PC, 2) Add Support Plan, 3) Add Setup Visit, 4) Checkout, 0) Cancel Order. The order so far is listed above the menu, newest at the bottom.
+- **Build your own PC:** pick one type and one size, then add parts and accessories one at a time. Each one asks "Extra?", which means a second one at the full price again.
+- **Free choices:** standard parts, software extras, care items and a pre-installed OS.
+- **Signature PCs:** pick the Gaming Beast or the Office Starter by name, then add or remove parts and accessories before it goes on the order. The price follows the parts.
+- **Checkout:** shows every item with all its choices, each price, and the order total. Confirm saves a receipt and goes back to Home. Cancel throws the order away.
+- **Receipts:** one new file per confirmed order in `receipts/`, named by the date and time, like `20261202-122635.txt`.
+- **Input checking:** a letter, a blank or a number that isn't on the menu asks again, so bad input never crashes the app.
+
+## Screen map
+```text
+main
+ └── runHomeScreen()            1) New Order          → runOrderScreen()
+      │                         0) Exit
+      │
+      └── runOrderScreen()      1) Add PC             → addPC()
+           │                    2) Add Support Plan   → addSupportPlan()
+           │                    3) Add Setup Visit    → addSetupVisit()
+           │                    4) Checkout           → runCheckout()
+           │                    0) Cancel Order       → back to Home
+           │
+           ├── addPC()          1) Build your own     → buildPC()
+           │                    2) Gaming Beast       → customizeSignaturePC()
+           │                    3) Office Starter     → customizeSignaturePC()
+           │
+           ├── customizeSignaturePC()
+           │                    1) Add a part         → addOnePart()
+           │                    2) Add an accessory   → addOneAccessory()
+           │                    3) Remove a part or accessory → removePartOrAccessory()
+           │                    0) Done               → the PC goes on the order
+           │
+           └── runCheckout()    1) Confirm            → saves the receipt, back to Home
+                                0) Cancel             → back to Home
+```
+
 **Title:** Add PC
 
 As a customer, I want to build a PC one step at a time, so that I get exactly the parts I want and see the price.
@@ -31,32 +72,6 @@ As a customer, I want a saved receipt for my order, so that I have a record of w
 - [ ] The file is named by the date and time, like 20261201-143005.txt
 - [ ] The file has the same items, parts and total I saw at Checkout
 - [ ] Two orders make two files, and Cancel makes none
-
-## Screen map
-```text
-main
- └── runHomeScreen()            1) New Order          → runOrderScreen()
-      │                         0) Exit
-      │
-      └── runOrderScreen()      1) Add PC             → addPC()
-           │                    2) Add Support Plan   → addSupportPlan()
-           │                    3) Add Setup Visit    → addSetupVisit()
-           │                    4) Checkout           → runCheckout()
-           │                    0) Cancel Order       → back to Home
-           │
-           ├── addPC()          1) Build your own     → buildPC()
-           │                    2) Gaming Beast       → customizeSignaturePC()
-           │                    3) Office Starter     → customizeSignaturePC()
-           │
-           ├── customizeSignaturePC()
-           │                    1) Add a part         → addOnePart()
-           │                    2) Add an accessory   → addOneAccessory()
-           │                    3) Remove a part or accessory → removePartOrAccessory()
-           │                    0) Done               → the PC goes on the order
-           │
-           └── runCheckout()    1) Confirm            → saves the receipt, back to Home
-                                0) Cancel             → back to Home
-```
 
 
 ## Diagram
