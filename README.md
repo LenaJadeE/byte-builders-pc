@@ -38,6 +38,10 @@ main
            └── runCheckout()    1) Confirm            → saves the receipt, back to Home
                                 0) Cancel             → back to Home
 ```
+- **addPC():** build your own, Gaming Beast or Office Starter. Build your own asks type, size, parts (Extra?), accessories (Extra?), standard parts, software extras, care items, then pre-installed OS. A signature PC lets you add a part, add an accessory, or remove one.
+- **addSupportPlan():** size (Small, Medium, Large), then kind (phone, chat, email).
+- **addSetupVisit():** kind (home visit, office visit).
+- **runCheckout():** the empty-order rule, then the details and total, then 1) Confirm or 0) Cancel.
 
 **Title:** Add PC
 
