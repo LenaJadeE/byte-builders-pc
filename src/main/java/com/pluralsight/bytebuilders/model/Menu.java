@@ -14,7 +14,7 @@ public final class Menu {
     public static final List<String> SOFTWARE_EXTRAS = List.of("antivirus trial", "web browser", "office suite trial", "media player", "backup tool", "ai interface");
     public static final List<String> CARE_ITEMS = List.of("carrying bag", "cleaning kit");
 
-    public static final List<String> SUPPORT_SIZES = List.of("Plus", "Pro Plus ", "Elite Plus");
+    public static final List<String> SUPPORT_SIZES = List.of("Plus", "Pro Plus", "Elite Plus");
     public static final List<String> SUPPORT_KINDS = List.of("phone support", "chat support", "email support");
 
     public static final List<String> SETUP_VISIT_KINDS = List.of("home visit", "office visit");
