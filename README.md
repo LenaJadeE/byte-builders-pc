@@ -33,17 +33,31 @@ As a customer, I want a saved receipt for my order, so that I have a record of w
 - [ ] Two orders make two files, and Cancel makes none
 
 ## Screen map
-```
+```text
 main
- └── runHomeScreen()         1) New Order         → runOrderScreen()
-      │                      0) Exit
+ └── runHomeScreen()            1) New Order          → runOrderScreen()
+      │                         0) Exit
       │
-      └── runOrderScreen()   1) Add PC            → addPC()
-                             2) Add Support Plan  → addSupportPlan()
-                             3) Add Setup Visit   → addSetupVisit()
-                             4) Checkout          → checkout()
-                             0) Cancel Order      → back to Home
+      └── runOrderScreen()      1) Add PC             → addPC()
+           │                    2) Add Support Plan   → addSupportPlan()
+           │                    3) Add Setup Visit    → addSetupVisit()
+           │                    4) Checkout           → runCheckout()
+           │                    0) Cancel Order       → back to Home
+           │
+           ├── addPC()          1) Build your own     → buildPC()
+           │                    2) Gaming Beast       → customizeSignaturePC()
+           │                    3) Office Starter     → customizeSignaturePC()
+           │
+           ├── customizeSignaturePC()
+           │                    1) Add a part         → addOnePart()
+           │                    2) Add an accessory   → addOneAccessory()
+           │                    3) Remove a part or accessory → removePartOrAccessory()
+           │                    0) Done               → the PC goes on the order
+           │
+           └── runCheckout()    1) Confirm            → saves the receipt, back to Home
+                                0) Cancel             → back to Home
 ```
+
 
 ## Diagram
 ![projectDiagram.png](projectDiagram.png)
