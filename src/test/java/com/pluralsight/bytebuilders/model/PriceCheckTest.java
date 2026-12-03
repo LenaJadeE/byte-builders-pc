@@ -44,4 +44,14 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void getPrice_should_return20_forLargeSupportPlan() {
+        SupportPlan supportPlan = new SupportPlan("Large", "chat support");
+        BigDecimal expected = new BigDecimal("20.00");
+
+        BigDecimal actual = supportPlan.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
