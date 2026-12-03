@@ -34,4 +34,14 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void getPrice_should_return1360_forProPriceCheck() {
+        PC pc = createPriceCheckPC("Pro");
+        BigDecimal expected = new BigDecimal("1360.00");
+
+        BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
