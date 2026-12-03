@@ -3,6 +3,7 @@ package com.pluralsight.bytebuilders.ui;
 import com.pluralsight.bytebuilders.data.ReceiptWriter;
 import com.pluralsight.bytebuilders.model.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -267,6 +268,32 @@ public class UserInterface {
     }
 
     private boolean runCheckout(Order order) {
-        return false;
+        if (!order.canCheckout()) {
+            System.out.println("Your order is empty. Add a PC, a support plan or a setup visit first.");
+            return false;
+        }
+
+        System.out.println();
+        System.out.println("=== Checkout ===");
+        System.out.print(order.getDetails());
+        System.out.println();
+        System.out.println("1) Confirm");
+        System.out.println("0) Cancel");
+
+        int choice = console.promptForInt("Your choice (0-1): ", 0, 1);
+
+        if (choice == 0) {
+            System.out.println("Order cancelled.");
+            return true;
+        }
+
+        try {
+            String fileName = receiptWriter.saveReceipt(order);
+            System.out.println("Thank you! Your receipt was saved to " + fileName);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Sorry, the receipt could not be saved. Please try again.");
+            return false;
+        }
     }
 }
