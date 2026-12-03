@@ -1,0 +1,16 @@
+ByteBuilders PC
+Order placed: 12/03/2026 01:34 PM
+
+1. Office Starter - $560.00
+     Basic desktop tower
+     Pre-installed OS: yes
+     Upgrades: RAM, SSD
+     Accessories: keyboard, mouse, monitor
+     Extra accessories: monitor
+     Software extras: office suite trial, antivirus trial
+2. Support plan - $5.00
+     Plus, phone support
+3. On-site setup visit - $50.00
+     home visit
+
+Total: $615.00
