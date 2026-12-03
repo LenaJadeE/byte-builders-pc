@@ -96,5 +96,17 @@ As a customer, I want a saved receipt for my order, so that I have a record of w
 - **Support plan:** $5.00 Plus, $10.00 Pro Plus, $20.00 Elite Plus (phone, chat or email support)
 - **Setup visit:** $50.00 (home visit or office visit)
 
+### Price Checks
+
+| What's ordered | How it adds up | Price |
+|---|---|---|
+| Basic PC, a part and an extra part, an accessory and an extra accessory | 500 + 10 + 10 + 10 + 10 | $540.00 |
+| The same at Standard | 800 + 20 + 20 + 20 + 20 | $880.00 |
+| The same at Pro | 1200 + 40 + 40 + 40 + 40 | $1360.00 |
+| Basic PC with only free choices | 500 | $500.00 |
+| An order: the $540.00 PC, a Large support plan and a setup visit | 540 + 20 + 50 | $610.00 |
+
+These are checked by the JUnit tests in `PriceCheckTest` and `OrderTest`.
+
 ## Diagram
 ![projectDiagram.png](projectDiagram.png)
