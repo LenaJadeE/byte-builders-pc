@@ -108,5 +108,13 @@ As a customer, I want a saved receipt for my order, so that I have a record of w
 
 These are checked by the JUnit tests in `PriceCheckTest` and `OrderTest`.
 
+### Signature PCs
+
+| PC | What's on it | How it adds up | Price |
+|---|---|---|---|
+| Gaming Beast | Pro gaming rig: RAM, graphics card, CPU, liquid cooling, keyboard, mouse, monitor | 1200 + 7 × 40 | $1480.00 |
+| Office Starter | Basic desktop tower: RAM, SSD, keyboard, mouse, office suite, antivirus, pre-installed OS | 500 + 4 × 10 | $540.00 |
+
+
 ## Diagram
 ![projectDiagram.png](projectDiagram.png)
