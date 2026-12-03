@@ -1,0 +1,27 @@
+package com.pluralsight.bytebuilders.model;
+
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PriceCheckTest {
+
+    private PC createPriceCheckPC(String size) {
+        PC pc = new PC(size, "desktop tower");
+        pc.addPart("RAM", true);
+        pc.addAccessory("monitor", true);
+        return pc;
+    }
+
+    @Test
+    void getPrice_should_return540_forBasicPriceCheck() {
+        PC pc = createPriceCheckPC("Basic");
+        BigDecimal expected = new BigDecimal("540.00");
+
+        BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
+}
