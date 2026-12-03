@@ -46,8 +46,8 @@ class PriceCheckTest {
     }
 
     @Test
-    void getPrice_should_return20_forLargeSupportPlan() {
-        SupportPlan supportPlan = new SupportPlan("Large", "chat support");
+    void getPrice_should_return20_forElitePlusSupportPlan() {
+        SupportPlan supportPlan = new SupportPlan("Elite Plus", "chat support");
         BigDecimal expected = new BigDecimal("20.00");
 
         BigDecimal actual = supportPlan.getPrice();
@@ -75,6 +75,19 @@ class PriceCheckTest {
         BigDecimal expected = new BigDecimal("500.00");
 
         BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
+
+    @Test
+    void getTotal_should_addEveryItem() {
+        Order order = new Order();
+        order.addItem(createPriceCheckPC("Basic"));
+        order.addItem(new SupportPlan("Elite Plus", "chat support"));
+        order.addItem(new SetupVisit("home visit"));
+        BigDecimal expected = new BigDecimal("610.00");
+
+        BigDecimal actual = order.getTotal();
 
         assertEquals(0, expected.compareTo(actual));
     }
