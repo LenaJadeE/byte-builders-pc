@@ -48,8 +48,8 @@ main
 As a customer, I want to build a PC one step at a time, so that I get exactly the parts I want and see the price.
 
 - [ ] I can pick one size (Basic, Standard or Pro) and one type from numbered lists
-- [ ] I can add upgrades and accessories, and each one asks "Extra?" (a second one, full price again)
-- [ ] Standard parts, software extras and care items are free
+- [ ] I can add parts and accessories, and each one asks "Extra?" (a second one, full price again)
+- [ ] Standard parts, software extras care items and the pre-installed OS are free
 - [ ] If I say no to the pre-installed OS, the software extras question is skipped
 - [ ] A letter, a blank or a number that isn't on the list asks me again
 - [ ] The finished PC goes on my order with the right price
@@ -77,6 +77,24 @@ As a customer, I want a saved receipt for my order, so that I have a record of w
 - [ ] The file has the same items, parts and total I saw at Checkout
 - [ ] Two orders make two files, and Cancel makes none
 
+## Prices
+
+|  | Basic | Standard | Pro |
+|---|---|---|---|
+| PC (base price) | $500.00 | $800.00 | $1200.00 |
+| Part | $10.00 | $20.00 | $40.00 |
+| Extra part | $10.00 | $20.00 | $40.00 |
+| Accessory | $10.00 | $20.00 | $40.00 |
+| Extra accessory | $10.00 | $20.00 | $40.00 |
+
+**Extra** means a second one of the same part or accessory, so it costs the full price again.
+
+- **Types (included):** desktop tower, mini PC, gaming rig, workstation
+- **Parts:** RAM, SSD, graphics card, CPU, liquid cooling, Wi-Fi card
+- **Accessories:** keyboard, mouse, monitor, webcam, switch board
+- **Free:** standard parts, software extras, care items, pre-installed OS
+- **Support plan:** $5.00 Plus, $10.00 Pro Plus, $20.00 Elite Plus (phone, chat or email support)
+- **Setup visit:** $50.00 (home visit or office visit)
 
 ## Diagram
 ![projectDiagram.png](projectDiagram.png)
