@@ -23,14 +23,14 @@ public final class Menu {
     private static final List<BigDecimal> PART_PRICES = List.of(new BigDecimal("10.00"), new BigDecimal("20.00"), new BigDecimal("40.00"));
     private static final List<BigDecimal> SUPPORT_PRICES = List.of(new BigDecimal("5.00"), new BigDecimal("10.00"), new BigDecimal("20.00"));
     private static final List<BigDecimal> ACCESSORY_PRICES = List.of(new BigDecimal("49.99"), new BigDecimal("29.99"), new BigDecimal("199.99"), new BigDecimal("69.99"), new BigDecimal("39.99"));
-    private static final BigDecimal SETUP_VISIT_PRICE = new BigDecimal("50.00");
+    private static final List<BigDecimal> SETUP_VISIT_PRICES = List.of(new BigDecimal("99.99"), new BigDecimal("149.99"));
 
     public static BigDecimal getSupportPrice(String size) {
         return SUPPORT_PRICES.get(SUPPORT_SIZES.indexOf(size));
     }
 
-    public static BigDecimal getSetupVisitPrice() {
-        return SETUP_VISIT_PRICE;
+    public static BigDecimal getSetupVisitPrice(String kind) {
+        return SETUP_VISIT_PRICES.get(SETUP_VISIT_KINDS.indexOf(kind));
     }
 
     public static BigDecimal getBasePrice(String size) {

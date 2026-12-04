@@ -59,9 +59,19 @@ class PriceCheckTest {
     }
 
     @Test
-    void getPrice_should_return50_forSetupVisit() {
+    void getPrice_should_return99_99_forHomeVisit() {
         SetupVisit setupVisit = new SetupVisit("home visit");
-        BigDecimal expected = new BigDecimal("50.00");
+        BigDecimal expected = new BigDecimal("99.99");
+
+        BigDecimal actual = setupVisit.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
+
+    @Test
+    void getPrice_should_return149_99_forOfficeVisit() {
+        SetupVisit setupVisit = new SetupVisit("office visit");
+        BigDecimal expected = new BigDecimal("149.99");
 
         BigDecimal actual = setupVisit.getPrice();
 
@@ -88,7 +98,7 @@ class PriceCheckTest {
         order.addItem(createPriceCheckPC("Basic"));
         order.addItem(new SupportPlan("Elite Plus", "chat support"));
         order.addItem(new SetupVisit("home visit"));
-        BigDecimal expected = new BigDecimal("989.98");
+        BigDecimal expected = new BigDecimal("1039.97");
 
         BigDecimal actual = order.getTotal();
 

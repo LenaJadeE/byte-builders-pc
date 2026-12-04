@@ -115,12 +115,16 @@ public class UserInterface {
     }
 
     private void addSetupVisit(Order order) {
-        String title = "Select the kind of setup visit (" + Menu.formatMoney(Menu.getSetupVisitPrice()) + "):";
-        String kind = console.chooseOne(title, Menu.SETUP_VISIT_KINDS);
+        List<String> kindChoices = new ArrayList<>();
 
-        SetupVisit setupVisit = new SetupVisit(kind);
+        for (String kind : Menu.SETUP_VISIT_KINDS) {
+            kindChoices.add(kind + " - " + Menu.formatMoney(Menu.getSetupVisitPrice(kind)));
+        }
+
+        int kindIndex = console.chooseIndex("Select the kind of setup visit:", kindChoices);
+        SetupVisit setupVisit = new SetupVisit(Menu.SETUP_VISIT_KINDS.get(kindIndex));
         order.addItem(setupVisit);
-        System.out.println("Added: " + setupVisit.getName() + " (" + kind + ")");
+        System.out.println("Added: " + setupVisit.getName() + " (" + setupVisit.getDescription() + ") - " + Menu.formatMoney(setupVisit.getPrice()));
     }
 
     private void addPC(Order order) {

@@ -9,11 +9,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class OrderTest {
 
     @Test
-    void getTotal_should_return60_forProPlusSupportPlanAndHomeVisit() {
+    void getTotal_should_return109_99_forProPlusSupportPlanAndHomeVisit() {
         Order order = new Order();
         order.addItem(new SupportPlan("Pro Plus", "chat support"));
         order.addItem(new SetupVisit("home visit"));
-        BigDecimal expected = new BigDecimal("60.00");
+        BigDecimal expected = new BigDecimal("109.99");
 
         BigDecimal actual = order.getTotal();
 

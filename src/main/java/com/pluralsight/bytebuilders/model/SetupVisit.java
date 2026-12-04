@@ -12,7 +12,7 @@ public class SetupVisit extends OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        return Menu.getSetupVisitPrice();
+        return Menu.getSetupVisitPrice(kind);
     }
 
     @Override
