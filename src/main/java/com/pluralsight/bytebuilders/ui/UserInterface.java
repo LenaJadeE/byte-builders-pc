@@ -210,7 +210,7 @@ public class UserInterface {
 
     private void addAccessoryWithExtras(PC pc, String accessory) {
         if (pc.getAccessories().contains(accessory)) {
-            pc.addExtraAccessory(accessory);
+            System.out.println(accessory + " is already on this PC.");
         } else {
             pc.addAccessory(accessory);
         }
