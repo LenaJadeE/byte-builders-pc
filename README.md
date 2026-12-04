@@ -43,7 +43,7 @@ main
 
 - **addPC():** build your own, Gaming Beast or Office Starter. Build your own asks type, size, parts (Extra? once), accessories (Extra? until you say no), standard parts, software extras, care items, then pre-installed OS. A signature PC lets you add a part, add an accessory, or remove one.
 - **addSupportPlan():** size (Plus, Pro Plus, Elite Plus), then your preferred kind of support communication (phone, chat, email).
-- **addSetupVisit():** kind (home visit, office visit).
+- **addSetupVisit():** kind (home visit $99.99, office visit $149.99).
 - **runCheckout():** the empty-order rule, then the details and total, then 1) Confirm or 0) Cancel.
 
 ## User Stories
@@ -52,9 +52,8 @@ main
 As a customer, I want to build a PC one step at a time, so that I get exactly the parts I want and see the price.
 
 - [ ] I can pick one size (Basic, Standard or Pro) and one type from numbered lists
-- [ ] I can add parts and accessories, and each one asks "Extra?" (a second one, full price again)
-- [ ] Standard parts, software extras care items and the pre-installed OS are free
-- [ ] If I say no to the pre-installed OS, the software extras question is skipped
+- [ ] I can add parts and accessories, and each one asks "Extra?" (another one, full price again). I can buy as many of an accessory as I want, like three monitors
+- [ ] Standard parts, software extras, care items and the pre-installed OS are free
 - [ ] A letter, a blank or a number that isn't on the list asks me again
 - [ ] The finished PC goes on my order with the right price
 
@@ -106,7 +105,7 @@ Accessories cost the same for every size, like in a real store.
 - **Types (included):** desktop tower, mini PC, gaming rig, workstation
 - **Free:** standard parts, software extras, care items, pre-installed OS
 - **Support plan:** $5.00 Plus, $10.00 Pro Plus, $20.00 Elite Plus (phone, chat or email support)
-- **Setup visit:** $50.00 (home visit or office visit)
+- **Setup visit:** $99.99 home visit, $149.99 office visit (an office visit costs more because it usually means setting up a network and more than one machine)
 
 ### Price Checks
 
@@ -117,8 +116,8 @@ Accessories cost the same for every size, like in a real store.
 | The same at Pro | 1200 + 40 + 40 + 199.99 + 199.99 | $1679.98 |
 | Basic PC with only free choices | 500 | $500.00 |
 | Basic PC with three monitors | 500 + 199.99 × 3 | $1099.97 |
-| A Pro Plus support plan and a home visit | 10 + 50 | $60.00 |
-| An order: the $919.98 PC, an Elite Plus support plan and a setup visit | 919.98 + 20 + 50 | $989.98 |
+| A Pro Plus support plan and a home visit | 10 + 99.99 | $109.99 |
+| An order: the $919.98 PC, an Elite Plus support plan and a setup visit | 919.98 + 20 + 99.99 | $1039.97 |
 
 These are checked by the JUnit tests in `PriceCheckTest` and `OrderTest`.
 
@@ -132,7 +131,7 @@ These are checked by the JUnit tests in `PriceCheckTest` and `OrderTest`.
 The customer can add or remove parts and accessories before the PC goes on the order, one at a time. Removing the RAM from the Gaming Beast drops it from $1639.97 to $1599.97.
 
 ## Diagram
-![projectDiagram.png](projectDiagram.png)
+![byteBuildersDiagram.png](byteBuildersDiagram.png)
 
 ## Interesting Code
 
@@ -192,11 +191,14 @@ That's polymorphism: the list holds `OrderItem`, but Java runs the version for a
 byte-builders-pc
 ├── pom.xml
 ├── README.md
-├── projectDiagram.png
-├── projectDiagram.excalidraw
+├── byteBuildersDiagram.png
+├── byteBuildersDiagram.excalidraw
+├── homeScreen.png
+├── orderScreen.png
+├── addPCScreen.png
+├── checkoutScreen.png
 ├── receipts
 │   └── .gitkeep
-├── screenshots
 └── src
     ├── main/java/com/pluralsight/bytebuilders
     │   ├── App.java
