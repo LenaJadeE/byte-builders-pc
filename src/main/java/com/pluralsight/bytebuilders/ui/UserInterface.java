@@ -1,7 +1,14 @@
 package com.pluralsight.bytebuilders.ui;
 
 import com.pluralsight.bytebuilders.data.ReceiptWriter;
-import com.pluralsight.bytebuilders.model.*;
+import com.pluralsight.bytebuilders.model.GamingBeast;
+import com.pluralsight.bytebuilders.model.Menu;
+import com.pluralsight.bytebuilders.model.OfficeStarter;
+import com.pluralsight.bytebuilders.model.Order;
+import com.pluralsight.bytebuilders.model.OrderItem;
+import com.pluralsight.bytebuilders.model.PC;
+import com.pluralsight.bytebuilders.model.SetupVisit;
+import com.pluralsight.bytebuilders.model.SupportPlan;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,6 +24,7 @@ public class UserInterface {
     }
 
     public void runHomeScreen() {
+        System.out.println("Welcome to " + Menu.SHOP_NAME + "!");
         boolean running = true;
 
         while (running) {
@@ -33,6 +41,7 @@ public class UserInterface {
                 running = false;
             }
         }
+
         System.out.println("Thanks for visiting " + Menu.SHOP_NAME + ". Goodbye!");
     }
 
@@ -98,7 +107,7 @@ public class UserInterface {
 
         int sizeIndex = console.chooseIndex("Select your support plan size:", sizeChoices);
         String size = Menu.SUPPORT_SIZES.get(sizeIndex);
-        String kind = console.chooseOne("Select the kind of support:", Menu.SUPPORT_KINDS);
+        String kind = console.chooseOne("Select the preferred kind of support:", Menu.SUPPORT_KINDS);
 
         SupportPlan supportPlan = new SupportPlan(size, kind);
         order.addItem(supportPlan);
@@ -180,12 +189,36 @@ public class UserInterface {
     }
 
     private void addAccessories(PC pc) {
-        String title = "Add an accessory (" + Menu.formatMoney(pc.getPartPrice()) + " each)";
-        String accessory = console.chooseOneOrDone(title, Menu.ACCESSORIES);
+        List<String> accessoryChoices = getAccessoryChoices();
+        int index = console.chooseIndexOrDone("Add an accessory", accessoryChoices);
 
-        while (accessory != null) {
-            pc.addAccessory(accessory, askForExtra(pc, accessory));
-            accessory = console.chooseOneOrDone(title, Menu.ACCESSORIES);
+        while (index != -1) {
+            addAccessoryWithExtras(pc, Menu.ACCESSORIES.get(index));
+            index = console.chooseIndexOrDone("Add another accessory", accessoryChoices);
+        }
+    }
+
+    private List<String> getAccessoryChoices() {
+        List<String> accessoryChoices = new ArrayList<>();
+
+        for (String accessory : Menu.ACCESSORIES) {
+            accessoryChoices.add(accessory + " - " + Menu.formatMoney(Menu.getAccessoryPrice(accessory)));
+        }
+
+        return accessoryChoices;
+    }
+
+    private void addAccessoryWithExtras(PC pc, String accessory) {
+        if (pc.getAccessories().contains(accessory)) {
+            pc.addExtraAccessory(accessory);
+        } else {
+            pc.addAccessory(accessory);
+        }
+
+        String price = Menu.formatMoney(Menu.getAccessoryPrice(accessory));
+
+        while (console.promptForYesNo("Extra? Add another " + accessory + " for " + price + " more")) {
+            pc.addExtraAccessory(accessory);
         }
     }
 
@@ -194,7 +227,8 @@ public class UserInterface {
         return console.promptForYesNo("Extra? Add a second " + item + " for " + price + " more");
     }
 
-    private void customizeSignaturePC(PC pc) { boolean customizing = true;
+    private void customizeSignaturePC(PC pc) {
+        boolean customizing = true;
 
         while (customizing) {
             System.out.println();
@@ -237,14 +271,8 @@ public class UserInterface {
     }
 
     private void addOneAccessory(PC pc) {
-        String accessory = console.chooseOne("Add which accessory?", Menu.ACCESSORIES);
-
-        if (pc.getAccessories().contains(accessory)) {
-            System.out.println(accessory + " is already on this PC.");
-            return;
-        }
-
-        pc.addAccessory(accessory, askForExtra(pc, accessory));
+        int index = console.chooseIndex("Add which accessory?", getAccessoryChoices());
+        addAccessoryWithExtras(pc, Menu.ACCESSORIES.get(index));
     }
 
     private void removePartOrAccessory(PC pc) {
