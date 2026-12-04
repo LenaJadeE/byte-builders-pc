@@ -91,4 +91,13 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void canCheckout_should_returnFalse_forEmptyOrder() {
+        Order order = new Order();
+
+        boolean actual = order.canCheckout();
+
+        assertFalse(actual);
+    }
 }
