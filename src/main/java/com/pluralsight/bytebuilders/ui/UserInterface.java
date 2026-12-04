@@ -33,7 +33,7 @@ public class UserInterface {
             System.out.println("1) New Order");
             System.out.println("0) Exit");
 
-            int choice = console.promptForInt("Choose an option: ", 0, 1);
+            int choice = console.promptForInt("Your choice (0-1): ", 0, 1);
 
             if (choice == 1) {
                 runOrderScreen();
@@ -58,7 +58,7 @@ public class UserInterface {
             System.out.println("4) Checkout");
             System.out.println("0) Cancel Order");
 
-            int choice = console.promptForInt("Choose an option: ", 0, 4);
+            int choice = console.promptForInt("Your choice (0-4): ", 0, 4);
 
             switch (choice) {
                 case 1:
@@ -292,7 +292,7 @@ public class UserInterface {
             pc.removeAccessory(item);
         }
 
-        System.out.println(item + " was removed.");
+        System.out.println("One " + item + " was removed.");
     }
 
     private boolean runCheckout(Order order) {
