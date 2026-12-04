@@ -138,4 +138,18 @@ class PriceCheckTest {
 
         assertEquals(0, expected.compareTo(actual));
     }
+
+    @Test
+    void removeAccessory_should_removeOneMonitorAtATime() {
+        PC pc = new PC("Basic", "desktop tower");
+        pc.addAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+        pc.removeAccessory("monitor");
+        BigDecimal expected = new BigDecimal("899.98");
+
+        BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
