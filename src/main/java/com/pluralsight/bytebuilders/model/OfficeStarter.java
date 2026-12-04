@@ -7,8 +7,8 @@ public class OfficeStarter extends PC {
         setName("Office Starter");
         addPart("RAM", false);
         addPart("SSD", false);
-        addAccessory("keyboard", false);
-        addAccessory("mouse", false);
+        addAccessory("keyboard");
+        addAccessory("mouse");
         addSoftwareExtra("office suite trial");
         addSoftwareExtra("antivirus trial");
         setPreinstalledOS(true);
