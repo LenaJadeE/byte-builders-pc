@@ -59,18 +59,22 @@ public class Console {
         return choices.get(chooseIndex(title, choices));
     }
 
-    public String chooseOneOrDone(String title, List<String> choices) {
+    public int chooseIndexOrDone(String title, List<String> choices) {
         System.out.println();
-        System.out.println(title);
+        System.out.println(title + " (0 when you're done)");
         printChoices(choices);
-        System.out.println("  0) Done");
 
-        int number = promptForInt("Choose 0-" + choices.size() + ": ", 0, choices.size());
+        int number = promptForInt("Your choice (0-" + choices.size() + "): ", 0, choices.size());
+        return number - 1;
+    }
 
-        if (number == 0) {
+    public String chooseOneOrDone(String title, List<String> choices) {
+        int index = chooseIndexOrDone(title, choices);
+
+        if (index == -1) {
             return null;
         }
-        return choices.get(number - 1);
+        return choices.get(index);
     }
 
     public List<String> chooseMany(String title, List<String> choices) {
