@@ -125,4 +125,17 @@ class PriceCheckTest {
 
         assertTrue(actual.contains("Extra accessories: monitor, monitor"));
     }
+
+    @Test
+    void getPrice_should_addEveryMonitor_forThreeMonitors() {
+        PC pc = new PC("Basic", "desktop tower");
+        pc.addAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+        BigDecimal expected = new BigDecimal("1099.97");
+
+        BigDecimal actual = pc.getPrice();
+
+        assertEquals(0, expected.compareTo(actual));
+    }
 }
