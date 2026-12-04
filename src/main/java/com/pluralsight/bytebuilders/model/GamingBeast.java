@@ -9,8 +9,8 @@ public class GamingBeast extends PC {
         addPart("graphics card", false);
         addPart("CPU", false);
         addPart("liquid cooling", false);
-        addAccessory("keyboard", false);
-        addAccessory("mouse", false);
-        addAccessory("monitor", false);
+        addAccessory("keyboard");
+        addAccessory("mouse");
+        addAccessory("monitor");
     }
 }
