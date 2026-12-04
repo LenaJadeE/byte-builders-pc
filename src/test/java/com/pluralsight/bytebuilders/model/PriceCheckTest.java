@@ -100,4 +100,14 @@ class PriceCheckTest {
 
         assertFalse(actual);
     }
+
+    @Test
+    void canCheckout_should_returnTrue_forSupportPlanOnly() {
+        Order order = new Order();
+        order.addItem(new SupportPlan("Plus", "phone support"));
+
+        boolean actual = order.canCheckout();
+
+        assertTrue(actual);
+    }
 }
