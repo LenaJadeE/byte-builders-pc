@@ -4,21 +4,24 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PriceCheckTest {
 
     private PC createPriceCheckPC(String size) {
         PC pc = new PC(size, "desktop tower");
         pc.addPart("RAM", true);
-        pc.addAccessory("monitor", true);
+        pc.addAccessory("monitor");
+        pc.addExtraAccessory("monitor");
         return pc;
     }
 
     @Test
-    void getPrice_should_return540_forBasicPriceCheck() {
+    void getPrice_should_return919_98_forBasicPriceCheck() {
         PC pc = createPriceCheckPC("Basic");
-        BigDecimal expected = new BigDecimal("540.00");
+        BigDecimal expected = new BigDecimal("919.98");
 
         BigDecimal actual = pc.getPrice();
 
@@ -26,9 +29,9 @@ class PriceCheckTest {
     }
 
     @Test
-    void getPrice_should_return880_forStandardPriceCheck() {
+    void getPrice_should_return1239_98_forStandardPriceCheck() {
         PC pc = createPriceCheckPC("Standard");
-        BigDecimal expected = new BigDecimal("880.00");
+        BigDecimal expected = new BigDecimal("1239.98");
 
         BigDecimal actual = pc.getPrice();
 
@@ -36,9 +39,9 @@ class PriceCheckTest {
     }
 
     @Test
-    void getPrice_should_return1360_forProPriceCheck() {
+    void getPrice_should_return1679_98_forProPriceCheck() {
         PC pc = createPriceCheckPC("Pro");
-        BigDecimal expected = new BigDecimal("1360.00");
+        BigDecimal expected = new BigDecimal("1679.98");
 
         BigDecimal actual = pc.getPrice();
 
@@ -85,7 +88,7 @@ class PriceCheckTest {
         order.addItem(createPriceCheckPC("Basic"));
         order.addItem(new SupportPlan("Elite Plus", "chat support"));
         order.addItem(new SetupVisit("home visit"));
-        BigDecimal expected = new BigDecimal("610.00");
+        BigDecimal expected = new BigDecimal("989.98");
 
         BigDecimal actual = order.getTotal();
 
@@ -109,5 +112,17 @@ class PriceCheckTest {
         boolean actual = order.canCheckout();
 
         assertTrue(actual);
+    }
+
+    @Test
+    void getDescription_should_listEachExtraMonitor() {
+        PC pc = new PC("Basic", "desktop tower");
+        pc.addAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+        pc.addExtraAccessory("monitor");
+
+        String actual = pc.getDescription();
+
+        assertTrue(actual.contains("Extra accessories: monitor, monitor"));
     }
 }
