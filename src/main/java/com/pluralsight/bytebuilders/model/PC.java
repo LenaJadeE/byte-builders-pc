@@ -56,6 +56,10 @@ public class PC extends OrderItem {
         }
     }
 
+    public void addExtraAccessory(String accessory) {
+        extraAccessories.add(accessory);
+    }
+
     public void removePart(String part) {
         parts.remove(part);
         extraParts.remove(part);
@@ -85,16 +89,25 @@ public class PC extends OrderItem {
     @Override
     public BigDecimal getPrice() {
         int pricedParts = parts.size() + extraParts.size() + accessories.size() + extraAccessories.size();
-        BigDecimal partsTotal = getPartPrice().multiply(new BigDecimal(pricedParts));
-        return Menu.getBasePrice(size).add(partsTotal);
+        BigDecimal total = Menu.getBasePrice(size).add(getPartPrice().multiply(new BigDecimal(pricedParts)));
+
+        for (String accessory : accessories) {
+            total = total.add(Menu.getAccessoryPrice(accessory));
+        }
+
+        for (String accessory : extraAccessories) {
+            total = total.add(Menu.getAccessoryPrice(accessory));
+        }
+
+        return total;
     }
 
     @Override
     public String getDescription() {
         String description = size + " " + type;
         description += "\nPre-installed OS: " + (preinstalledOS ? "yes" : "no");
-        description += describeList("Upgrades", parts);
-        description += describeList("Extra upgrades", extraParts);
+        description += describeList("Parts", parts);
+        description += describeList("Extra parts", extraParts);
         description += describeList("Accessories", accessories);
         description += describeList("Extra accessories", extraAccessories);
         description += describeList("Standard parts", standardParts);
