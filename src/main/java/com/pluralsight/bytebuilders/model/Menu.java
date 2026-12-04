@@ -22,6 +22,7 @@ public final class Menu {
     private static final List<BigDecimal> BASE_PRICES = List.of(new BigDecimal("500.00"), new BigDecimal("800.00"), new BigDecimal("1200.00"));
     private static final List<BigDecimal> PART_PRICES = List.of(new BigDecimal("10.00"), new BigDecimal("20.00"), new BigDecimal("40.00"));
     private static final List<BigDecimal> SUPPORT_PRICES = List.of(new BigDecimal("5.00"), new BigDecimal("10.00"), new BigDecimal("20.00"));
+    private static final List<BigDecimal> ACCESSORY_PRICES = List.of(new BigDecimal("49.99"), new BigDecimal("29.99"), new BigDecimal("199.99"), new BigDecimal("69.99"), new BigDecimal("39.99"));
     private static final BigDecimal SETUP_VISIT_PRICE = new BigDecimal("50.00");
 
     public static BigDecimal getSupportPrice(String size) {
@@ -38,6 +39,10 @@ public final class Menu {
 
     public static BigDecimal getPartPrice(String size) {
         return PART_PRICES.get(SIZES.indexOf(size));
+    }
+
+    public static BigDecimal getAccessoryPrice(String accessory) {
+        return ACCESSORY_PRICES.get(ACCESSORIES.indexOf(accessory));
     }
 
     public static String formatMoney(BigDecimal amount) {
