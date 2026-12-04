@@ -49,11 +49,9 @@ public class PC extends OrderItem {
         }
     }
 
-    public void addAccessory(String accessory, boolean extra) {
+    public void addAccessory(String accessory) {
         accessories.add(accessory);
-        if (extra) {
-            extraAccessories.add(accessory);
-        }
+
     }
 
     public void addExtraAccessory(String accessory) {
@@ -67,7 +65,9 @@ public class PC extends OrderItem {
 
     public void removeAccessory(String accessory) {
         accessories.remove(accessory);
-        extraAccessories.remove(accessory);
+        while (extraAccessories.contains(accessory)) {
+            extraAccessories.remove(accessory);
+        }
     }
 
     public void addStandardPart(String part) {
@@ -88,7 +88,7 @@ public class PC extends OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        int pricedParts = parts.size() + extraParts.size() + accessories.size() + extraAccessories.size();
+        int pricedParts = parts.size() + extraParts.size();
         BigDecimal total = Menu.getBasePrice(size).add(getPartPrice().multiply(new BigDecimal(pricedParts)));
 
         for (String accessory : accessories) {
