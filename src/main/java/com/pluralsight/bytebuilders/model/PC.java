@@ -51,7 +51,6 @@ public class PC extends OrderItem {
 
     public void addAccessory(String accessory) {
         accessories.add(accessory);
-
     }
 
     public void addExtraAccessory(String accessory) {
@@ -59,14 +58,18 @@ public class PC extends OrderItem {
     }
 
     public void removePart(String part) {
-        parts.remove(part);
-        extraParts.remove(part);
+        if (extraParts.contains(part)) {
+            extraParts.remove(part);
+        } else {
+            parts.remove(part);
+        }
     }
 
     public void removeAccessory(String accessory) {
-        accessories.remove(accessory);
-        while (extraAccessories.contains(accessory)) {
+        if (extraAccessories.contains(accessory)) {
             extraAccessories.remove(accessory);
+        } else {
+            accessories.remove(accessory);
         }
     }
 
